@@ -1,0 +1,3 @@
+gpus,file,job,tensor_split,wall_time_s,runs,note
+3x R9700,inkling-2-mini-q8_0.gguf,llama-perplexity wikitext-2 full set ctx 2048,default (even),935,1,one run each; not A-B-A; results identical between the two runs
+3x R9700,inkling-2-mini-q8_0.gguf,llama-perplexity wikitext-2 full set ctx 2048,6 36 6,635,1,one run each; not A-B-A; results identical between the two runs

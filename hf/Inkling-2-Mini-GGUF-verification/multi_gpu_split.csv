@@ -1,0 +1,5 @@
+gpus,precision,tensor_split,stored_layers_per_gpu,result,status,note
+3x R9700 (32 GB each),BF16,default (even),17 / 7 / 0,out of memory: 34043.06 MiB on device 0,measured,17 stored layers x 1.955 GiB
+3x R9700 (32 GB each),BF16,6 36 6,7 / 17 / 0,out of memory: 34043.06 MiB on device 1,measured,same 17 layers moved to the second card
+3x R9700 (32 GB each),BF16,8 8 33,8 / 8 / 8,loaded,measured,the split that matches the 49-slot rule
+2x R9700 (32 GB each),BF16,12 37,12 / 12,not yet run,derived from the rule (untested),second card also holds the repeat passes' caches and the output layer
