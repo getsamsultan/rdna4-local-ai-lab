@@ -1,0 +1,5 @@
+file,role,size_bytes_or_note,sha256
+inkling-2-mini-bf16.gguf,BF16 conversion of the release (not uploaded),48.6 GiB,a27e238e40dc634bdbc80735a15b82d3d84077e4c180e015586fe20f3942c261
+inkling-2-mini-q8_0.gguf,published quant,27.8 GB,cf5315ada5535dfb21b019c168ea418bdd56f1dd29f11961d25affb40fe583af
+inkling-2-mini-q4_k_m.gguf,published quant,17478094208,4c3ab725c69bedd1efd4d9fa6fe8994684e875f205c0c8be78c16d317a946b22
+cpu-bf16-reference-logits (kl-divergence-base),CPU reference logits; PPL 5.9658 over 20 chunks,not uploaded,b8f0fcf69d6e239d1a7020f841385d693be6968079e23d49d1eb9d51cb797f97

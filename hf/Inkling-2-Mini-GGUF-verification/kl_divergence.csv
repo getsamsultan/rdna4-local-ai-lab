@@ -1,0 +1,4 @@
+test_file,test_quant,test_backend,reference,reference_backend,chunks,mean_kld,mean_kld_err,same_top_token_pct,same_top_token_err,ppl_ratio,ppl_ratio_err
+inkling-2-mini-bf16.gguf,BF16,ROCm 7.2.1 (3x R9700),inkling-2-mini-bf16.gguf,CPU,20,0.002558,0.000063,97.918,0.100,1.000954,0.000625
+inkling-2-mini-q8_0.gguf,Q8_0,ROCm 7.2.1 (3x R9700),inkling-2-mini-bf16.gguf,CPU,20,0.003315,0.000107,97.732,0.104,1.001124,0.000683
+inkling-2-mini-q4_k_m.gguf,Q4_K_M,ROCm 7.2.1 (3x R9700),inkling-2-mini-bf16.gguf,CPU,20,0.014351,0.000228,95.039,0.152,1.007343,0.001412

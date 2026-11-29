@@ -1,0 +1,4 @@
+file,quant,backend,gpus,dataset,context,chunks,ppl,ppl_err,ppl_vs_bf16_pct
+inkling-2-mini-bf16.gguf,BF16,ROCm 7.2.1,3x R9700 (gfx1201),wikitext-2 test,2048,full,5.9341,0.0353,0.00
+inkling-2-mini-q8_0.gguf,Q8_0,ROCm 7.2.1,3x R9700 (gfx1201),wikitext-2 test,2048,full,5.9356,0.0353,0.03
+inkling-2-mini-q4_k_m.gguf,Q4_K_M,ROCm 7.2.1,3x R9700 (gfx1201),wikitext-2 test,2048,full,5.9764,0.0355,0.71

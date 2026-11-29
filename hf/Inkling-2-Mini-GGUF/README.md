@@ -17,6 +17,8 @@ Q8_0 and Q4_K_M GGUFs of [thinkingmachines/Inkling-2-Mini](https://huggingface.c
 
 **Text only.** llama.cpp's converter keeps the language model; the vision encoder and multi-token-prediction heads are not included.
 
+**If the verification or the multi-GPU notes below saved you time, please drop a ❤️ like.** It helps other AMD users find quants that were actually checked. All results as tables: [Inkling-2-Mini-GGUF-verification](https://huggingface.co/datasets/askthesultans/Inkling-2-Mini-GGUF-verification).
+
 ## Files
 
 | File | Size | sha256 |
@@ -58,7 +60,9 @@ Needs a recent llama.cpp: Inkling 2 Mini (`inkling2_loop`) support landed on 20 
 
 **One GPU:** `-ngl 99 -sm none`.
 
-**Several GPUs: read this.** The looped model gives llama.cpp 48 layer slots (24 stored layers + 2 extra passes of the 12 looped ones). With `-sm layer`, the default split divides those 48 slots across the cards, but weights only live in the first 24, so the first card gets most of the weights and the last card may get none. On 3 cards at BF16 this put 17 of 24 layers (33 GiB) on GPU 0 and failed. A split that matches the rule, `-ts 8,8,33` on three cards, put 8 stored layers on each. Repeat passes may also keep their memory on a different card from their weights, adding PCIe traffic: in one run each, Q8_0 took 15 min 35 s with the default split and 10 min 35 s with `-ts 6,36,6`.
+**Several GPUs: read this.** The looped model gives llama.cpp 48 layer slots (24 stored layers + 2 extra passes of the 12 looped ones). With `-sm layer`, the default split divides those 48 slots across the cards, but weights only live in the first 24, so the first card gets most of the weights and the last card may get none. On 3 cards at BF16 this put 17 of 24 layers (33 GiB) on GPU 0 and failed. A split that matches the rule, `-ts 8,8,33` on three cards, put 8 stored layers on each.
+
+The rule, to work out your own split: card *i* takes slots up to its cumulative share of 49 (48 slots plus the output). To put *k* stored layers on each card, give every card but the last a share of *k*, and the last card the rest. Three cards: `-ts 8,8,33` (measured). Two cards: `-ts 12,37` (worked out from the rule, not yet run). Repeat passes may also keep their memory on a different card from their weights, adding PCIe traffic: in one run each, Q8_0 took 15 min 35 s with the default split and 10 min 35 s with `-ts 6,36,6`.
 
 ## Credits and licence
 
