@@ -77,6 +77,16 @@ From a widely shared list of 12 "inference infrastructure" projects, rewritten f
 - [ ] **Edge fallback:** a small model on a laptop or in the browser when the rig is down
 - [x] **Public benchmarks:** this lab; next, Pareto curves (cost vs time to first token vs throughput) for llama.cpp, Lemonade and vLLM on ROCm
 
+### Security eval data (OT, blue, purple, simulated attack)
+
+A dataset for judging local models on security work, built the way Hamel Husain recommends for eval work: data first, baseline first, tracks reported separately → [catalogue and plan](docs/security-eval-data.md)
+
+- [ ] Baseline on public sets with exact answers: CTIBench (CVSS, CWE) and SECURE (ICS)
+- [ ] SOC questions over Splunk BOTS v3 logs
+- [ ] Purple team: Sigma rules checked by running them over attack and clean logs
+- [ ] Held-out OT items from CISA ICS advisories published after each model's cut-off (kept private so they stay held out)
+- [ ] Contained CTF subset (InterCode-CTF first), no internet
+
 ### Architecture research
 
 What open models are changing (sparse attention, linear-attention hybrids, looped layers, conditional memory in RAM, FP4 releases) and which questions are worth measuring on this rig → [architecture map](docs/architecture-map.md)
