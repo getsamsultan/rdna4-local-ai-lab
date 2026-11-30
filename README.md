@@ -92,6 +92,8 @@ A minimal, offline-first ROCm serving stack of my own (ROCm 10.1 ready) · R9700
 
 **Sister repo:** [model-editing-lab](https://github.com/getsamsultan/model-editing-lab), on what it costs to change an open model's weights. **Upstream:** [Osmantic/ODS #7786](https://github.com/Osmantic/ODS/issues/7786), [#7787](https://github.com/Osmantic/ODS/issues/7787).
 
+**Security:** models are converted from the original publishers' releases, checked, and hashed; nothing here is a compiled program. Check any download yourself with its sha256 and [GGUF Radar](https://github.com/Root0ne/gguf-radar). Details and how to report a problem: [SECURITY.md](SECURITY.md).
+
 **Find me:** [LinkedIn](https://www.linkedin.com/in/samsultan-ai) · [Hugging Face](https://huggingface.co/askthesultans) · [X @sultanminutes](https://x.com/sultanminutes)
 
 ---
