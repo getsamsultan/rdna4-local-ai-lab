@@ -79,6 +79,7 @@ Ranked by: can it run on this rig, is nobody else measuring it on AMD, and does 
 - **GLM-5.4 open weights:** a looped flagship; the Inkling method applies. Too large for this rig at any useful quant.
 - **Kimi K3 and K3.1 Pro:** 2.8T parameters, far too large. Watch for smaller Kimi Linear-style releases.
 - **Diffusion language models:** wait for engine support.
+- **Looping retrofitted onto a frozen dense model:** [Looped-Qwen3.8-27B](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B) (MIT, read 1 Dec 2026) adds a 240 MB adapter that runs Qwen3.8-27B's layers 24 to 39 two or three times, chosen at run time, and claims 50 to 70% fewer thinking tokens. Plugins for MLX and vLLM (CUDA) only; no llama.cpp or ROCm path yet. When there is one: (1) test the claim that one pass (T=1) is bit-identical to stock Qwen3.8-27B with a `squeeze check` null test; (2) check whether the lab's loop split rule applies to layers 24 to 39 across two cards; (3) re-run its gains on full benchmark sets, since several published gains come from subsets of 18 to 150 questions with the best setting picked per benchmark. The repository ships a compiled macOS library: read it and run it isolated. It changes the model's behaviour, so test only; no quants published.
 
 ## Sources
 
