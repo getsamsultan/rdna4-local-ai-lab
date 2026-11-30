@@ -64,6 +64,14 @@ Needs a recent llama.cpp: Inkling 2 Mini (`inkling2_loop`) support landed on 20 
 
 The rule, to work out your own split: card *i* takes slots up to its cumulative share of 49 (48 slots plus the output). To put *k* stored layers on each card, give every card but the last a share of *k*, and the last card the rest. Three cards: `-ts 8,8,33` (measured). Two cards: `-ts 12,37` (worked out from the rule, not yet run). Repeat passes may also keep their memory on a different card from their weights, adding PCIe traffic: in one run each, Q8_0 took 15 min 35 s with the default split and 10 min 35 s with `-ts 6,36,6`.
 
+## Security and integrity
+
+- Converted from Thinking Machines' own release with llama.cpp's converter; the chat template comes from their files and is not edited. No other changes to the weights.
+- Check the sha256 of your download against the table above (`sha256sum` on Linux, `Get-FileHash` in PowerShell).
+- Scan it yourself with [GGUF Radar](https://github.com/Root0ne/gguf-radar) (`pip install gguf-radar`, then `gguf-radar scan askthesultans/Inkling-2-Mini-GGUF`), which checks for poisoned chat templates and hidden data after the last tensor without running the model.
+- Run any downloaded model in isolation, and give local agents only the access they need.
+- Something look wrong? Please open a discussion on this repository. Full policy: [SECURITY.md](https://github.com/getsamsultan/rdna4-local-ai-lab/blob/main/SECURITY.md).
+
 ## Credits and licence
 
 Model by [Thinking Machines Lab](https://thinkingmachines.ai), Apache-2.0; this repository redistributes a quantised copy under the same licence. GGUF support by the llama.cpp contributors. Conversion and measurements by Sam Sultan; full method and numbers: [the write-up in rdna4-local-ai-lab](https://github.com/getsamsultan/rdna4-local-ai-lab/blob/main/data/2026-11-21-inkling-2-mini-rocm.md) (GitHub). Not affiliated with Thinking Machines Lab or AMD.
