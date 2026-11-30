@@ -77,6 +77,16 @@ From a widely shared list of 12 "inference infrastructure" projects, rewritten f
 - [ ] **Edge fallback:** a small model on a laptop or in the browser when the rig is down
 - [x] **Public benchmarks:** this lab; next, Pareto curves (cost vs time to first token vs throughput) for llama.cpp, Lemonade and vLLM on ROCm
 
+### Big lookup tables on NVMe (multi-week, solo)
+
+Can Qwen3.8's 26.8 GiB per-layer embedding table live on NVMe instead of RAM, without losing speed or changing a single output? Idea from NVIDIA Hyperflare's disk-backed Engram and PLE tables, tested on AMD with llama.cpp → [plan](docs/plans/nvme-embedding-tables.md)
+
+- [ ] Phase 1 (week 1): llama.cpp's memory map from NVMe against RAM, A-B-A, cold and warm, three memory limits. Guess written
+- [ ] Phase 2 (week 2): row size, reuse and cache curve from a logged prompt set
+- [ ] Phase 3 (weeks 3 to 5): a row cache with direct reads, only if phase 2 shows a gap; identical output first
+- [ ] Phase 4 (week 6): write-up; a llama.cpp discussion written by Sam if it helps
+- [ ] Later: a feasibility read-through of Hyperflare's NVIDIA-specific parts
+
 ### Architecture research
 
 What open models are changing (sparse attention, linear-attention hybrids, looped layers, conditional memory in RAM, FP4 releases) and which questions are worth measuring on this rig → [architecture map](docs/architecture-map.md)
