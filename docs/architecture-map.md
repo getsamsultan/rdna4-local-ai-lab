@@ -79,6 +79,13 @@ Ranked by: can it run on this rig, is nobody else measuring it on AMD, and does 
 - **GLM-5.4 open weights:** a looped flagship; the Inkling method applies. Too large for this rig at any useful quant.
 - **Kimi K3 and K3.1 Pro:** 2.8T parameters, far too large. Watch for smaller Kimi Linear-style releases.
 - **Diffusion language models:** wait for engine support.
+- **Looping retrofitted onto a frozen model:** [Looped-Qwen3.8-27B](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B) with its source in [jasontitus/loopedqwen](https://github.com/jasontitus/loopedqwen) (MIT; both read 1 Dec 2026, source at `7c8cecc`). A 240 MB adapter runs Qwen3.8-27B's layers 24 to 39 two or three times, chosen at run time, and claims 50 to 70% fewer thinking tokens. What the source shows:
+  - **A possible ROCm path:** the vLLM plugin is plain Python on top of vLLM's own Qwen model code, with no CUDA kernels of its own, so it may run on vLLM for ROCm. Untested; vLLM's support for RDNA4 is the open question.
+  - **"Bit-identical" is a tolerance in the code:** the project's own identity test checks that one pass (T=1) matches stock within a largest logit difference of 1e-4. Close, not bit-identical. A `squeeze check` null test on the rig would settle it.
+  - **The compiled macOS library has source:** Zig code with a reproducible build script, so it can be rebuilt and its hash compared instead of trusting the uploaded binary.
+  - **Qwen3.8-Flash-Next is next:** the plugin already includes looping code for it (the 125B backbone of the 177B model on this rig), but no adapter has been trained yet.
+  - **Raw results are in the repo** (`runs/`), so the published gains can be checked. Several come from subsets of 18 to 150 questions with the best setting picked per benchmark: re-run on full sets before believing them.
+  - It changes the model's behaviour, so test only; no quants published.
 
 ## Sources
 
