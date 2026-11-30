@@ -77,6 +77,14 @@ From a widely shared list of 12 "inference infrastructure" projects, rewritten f
 - [ ] **Edge fallback:** a small model on a laptop or in the browser when the rig is down
 - [x] **Public benchmarks:** this lab; next, Pareto curves (cost vs time to first token vs throughput) for llama.cpp, Lemonade and vLLM on ROCm
 
+### CDNA in the cloud (MI300X)
+
+Verify the published models on the hardware enterprises run, with the same scripts, on AMD Developer Cloud credits (Sam is an AMD AI Developer Program member) → [plan](docs/plans/cdna-cloud-runs.md)
+
+- [ ] Pre-flight at home: gfx942 image built and pushed privately, CPU reference logits uploaded privately, one session script tested, guesses written
+- [ ] Request credits, then one session of about 4 hours: provenance, KLD, perplexity, speed A-B-A, repeatability
+- [ ] Write-up; model card and Hugging Face dataset extended with CDNA rows
+
 ### Architecture research
 
 What open models are changing (sparse attention, linear-attention hybrids, looped layers, conditional memory in RAM, FP4 releases) and which questions are worth measuring on this rig → [architecture map](docs/architecture-map.md)
