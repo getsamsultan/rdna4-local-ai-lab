@@ -6,6 +6,8 @@
 
 Every published result here is on RDNA4 (R9700, gfx1201). The Inkling model card says it plainly: "other hardware (including CDNA) was not tested here". Enterprises buy CDNA (MI300X, MI325X, MI355X). Running the same scripts on a cloud MI300X turns "verified on a home rig" into "verified on the hardware data centres run", with the same method.
 
+**Prior work, checked 30 Nov:** Seekr already published [Inkling 2 Mini FP8 for MI300X](https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm) (24 Nov): an FP8 conversion served with their own vLLM build on one MI300X, with speed numbers, a 2.41% weight reconstruction error, and small checks (19 of 20 GSM8K examples). What is not published, as far as a Hub search shows: **the llama.cpp GGUFs on CDNA, checked against a full-precision reference by KL divergence.** That is the gap this session fills, and Seekr's numbers are the comparison point (cite them, do not re-run their claims as ours).
+
 Buying is the wrong move: MI300-class cards are OAM server modules that need their own server, and this lab's [Finding 03](../../findings/03-power-and-cost.md) already shows renting beats owning for occasional use.
 
 ## Access and budget
