@@ -8,7 +8,7 @@
 #   quant    BF16 -> Q8_0 and Q4_K_M, sha256 of everything
 #   ppl      perplexity on wikitext-2, ctx 2048: BF16, Q8_0, Q4_K_M on 3 GPUs
 #   kld      CPU BF16 reference (20 chunks, saves logits), then ROCm BF16 / Q8_0 / Q4_K_M scored against it
-# Usage: [REF=<commit>] [QUANTS="bf16 q8_0"] [GPU_ARGS="-ngl 99 -sm layer -fa on -ts 6,36,6"] ./inkling-mini.sh <stage>|all
+# Usage: [REF=<commit>] [ARCH=gfx942] [HIP=0] [QUANTS="bf16 q8_0"] [GPU_ARGS="-ngl 99 -sm layer -fa on -ts 6,36,6"] ./inkling-mini.sh <stage>|all
 #   Needs: no containers holding the GPUs (docker stop lab-llm lemon)
 #   Note: with -sm layer, llama.cpp appears to split by layer PASSES (48), not stored layers (24), so the default even
 #   split puts stored layers 0-15 on GPU0 (BF16: 34 GB, out of memory). -ts 6,36,6 keeps the 12 looped layers on GPU1.
@@ -21,6 +21,7 @@ OUTDIR="${OUTDIR:-/mnt/models/inkling-2-mini-gguf}"
 OUT="$HOME/bench/inkling-$(date +%F)"; mkdir -p "$OUT" "$OUTDIR"
 QUANTS="${QUANTS:-bf16 q8_0 q4_k_m}"
 GPU_ARGS="${GPU_ARGS:--ngl 99 -sm layer -fa on}"
+ARCH="${ARCH:-gfx1201}"   # GPU target: gfx1201 (R9700, RX 9070), gfx942 (MI300X, MI325X), gfx950 (MI355X)
 TAG="${TAG:-}"   # suffix for log names, e.g. TAG=-ts6-36-6
 log() { echo "$(date -Is) $*" | tee -a "$OUT/inkling.log"; }
 image() { cat "$OUT/image.txt" 2>/dev/null || ls -t "$HOME"/bench/inkling-*/image.txt 2>/dev/null | head -1 | xargs -r cat || true; }
@@ -41,9 +42,9 @@ build() {
   cd "$WT" && git fetch -q origin master && git checkout -q --detach "${REF:-origin/master}"
   local sha; sha=$(git rev-parse --short HEAD)
   ls src/models/inkling2-loop.cpp >/dev/null 2>&1 || { log "STOP: $sha has no inkling2-loop support"; exit 1; }
-  local tag="lab-llama:inkling-$sha-rocm7.2.1"
+  local tag="lab-llama:inkling-$sha-$ARCH"
   log "building $tag from llama.cpp $sha ($(git log -1 --format=%cd --date=short))"
-  docker build -f .devops/rocm.Dockerfile --target full --build-arg ROCM_DOCKER_ARCH=gfx1201 -t "$tag" . > "$OUT/build.log" 2>&1 \
+  docker build -f .devops/rocm.Dockerfile --target full --build-arg ROCM_DOCKER_ARCH="$ARCH" -t "$tag" . > "$OUT/build.log" 2>&1 \
     || { log "STOP: build failed, see $OUT/build.log"; tail -20 "$OUT/build.log"; exit 1; }
   echo "$tag" > "$OUT/image.txt"; log "built $tag"
 }
@@ -79,7 +80,7 @@ wiki() {
 ppl() {
   gpus_free; wiki
   for q in $QUANTS; do
-    log "perplexity $q, ctx 2048, 3 GPUs, $GPU_ARGS"
+    log "perplexity $q, ctx 2048, GPUs ${HIP:-0,1,2} ($ARCH), $GPU_ARGS"
     run gpu /app/llama-perplexity -m "/out/inkling-2-mini-$q.gguf" -f /out/wiki.test.raw -c 2048 $GPU_ARGS \
       > "$OUT/ppl-$q$TAG.log" 2>&1 || true
     grep -E 'model buffer size' "$OUT/ppl-$q$TAG.log" | sed "s/^/$q: /" | tee -a "$OUT/inkling.log" || true
