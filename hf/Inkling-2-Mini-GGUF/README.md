@@ -67,6 +67,7 @@ The rule, to work out your own split: card *i* takes slots up to its cumulative 
 ## Security and integrity
 
 - Converted from Thinking Machines' own release with llama.cpp's converter; the chat template comes from their files and is not edited. No other changes to the weights.
+- **Scanned with [GGUF Radar](https://github.com/Root0ne/gguf-radar) 0.1.4 on 30 Nov 2026: both files CLEAN** (no hidden data after the last tensor, no suspicious chat template). Rerun it yourself any time; a scan is a check at one point in time, not a guarantee.
 - Check the sha256 of your download against the table above (`sha256sum` on Linux, `Get-FileHash` in PowerShell).
 - Scan it yourself with [GGUF Radar](https://github.com/Root0ne/gguf-radar) (`pip install gguf-radar`, then `gguf-radar scan askthesultans/Inkling-2-Mini-GGUF`), which checks for poisoned chat templates and hidden data after the last tensor without running the model.
 - Run any downloaded model in isolation, and give local agents only the access they need.
