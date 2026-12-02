@@ -84,6 +84,7 @@ Verify the published models on the hardware enterprises run, with the same scrip
 - [ ] Pre-flight at home: gfx942 image built and pushed privately, CPU reference logits uploaded privately, one session script tested, guesses written
 - [ ] Request credits, then one session of about 4 hours: provenance, KLD, perplexity, speed A-B-A, repeatability
 - [ ] Write-up; model card and Hugging Face dataset extended with CDNA rows
+- [ ] **Amazon Ergo on 8x MI300X (later, paid):** Amazon's first open-weights model (1 Dec 2026): 1.1T parameters, 55B active, 1M context, from `Amazon-FMR` on Hugging Face. The MXFP4 release (626 GB) fits 8x MI300X (about 1.5 TB of memory; about US$21 an hour at list price), never the home rig. Questions: does it run on ROCm with vLLM or SGLang at all (Amazon tuned it for Trainium), and at what speed and correctness. Before running: (1) read the Ergo Open-Weights License (custom, not MIT or Apache: a separate agreement above US$20M revenue for model-as-a-service, plus Amazon's acceptable use policy), so no quants are published under the lab's permissive-only rule until it is checked; (2) use only `Amazon-FMR`'s own repositories. Within a day of release the Hub had uncensored, abliterated and re-uploaded copies; scan anything else with GGUF Radar. Watch for a smaller Ergo that fits the rig
 
 ### Architecture research
 
