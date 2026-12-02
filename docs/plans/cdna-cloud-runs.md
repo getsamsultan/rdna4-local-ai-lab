@@ -56,8 +56,19 @@ One MI300X holds BF16 Inkling on a single card, so the multi-GPU split trap does
 - Write-up in `data/`, the model card's "Tested on" line updated, and the dataset on Hugging Face extended with CDNA rows.
 - If the AMD Community or AMD's developer team would find it useful: a post with the numbers (no repo links on AMD Community).
 
+## Later: Amazon Ergo on 8x MI300X
+
+A separate, paid session once the 1x MI300X session above has proven the scripts. Ergo (Amazon, 1 Dec 2026) is 1.1T parameters with 55B active, 64 layers (1 dense, 63 mixture-of-experts with 256 experts and 8 active plus one shared), sliding-window attention on 3 of every 4 layers, 1M context, text only, reasoning always on.
+
+- **Fit:** the MXFP4 release is 626 GB, so it needs 8x MI300X (about 1.5 TB). MI300X has no native FP4, so MXFP4 will be unpacked at load or computed in higher precision: part of the question.
+- **Questions:** does Ergo load on ROCm with vLLM or SGLang; speed at 1 and 8 users; a short correctness check against the MXFP8 or BF16 release on the same machine if time allows.
+- **Licence first:** the Ergo Open-Weights License is custom (internal use free; model-as-a-service above US$20M revenue needs an agreement with Amazon; Amazon's acceptable use policy applies; reconstructing training data prohibited). Read it in full before running; publish measurements only, no quants, until it is clear the lab's rule allows it.
+- **Source only from `Amazon-FMR`.** Copies appeared within a day (uncensored, abliterated, re-uploads, a GGUF repo with zero downloads).
+- **Cost:** about US$21 an hour for 8x MI300X at list price; plan for 2 to 3 hours including download of 626 GB inside the cloud.
+
 ## Sources
 
 - [AMD: how to claim cloud credits](https://www.amd.com/en/developer/resources/technical-articles/2026/how-to-claim-amd-cloud-credits.html)
 - [AMD Developer Cloud](https://amd.com/developercloud) and [pricing](https://docs.digitalocean.com/products/amd/details/pricing/)
 - [Inkling 2 Mini on ROCm (this lab)](../../data/2026-11-21-inkling-2-mini-rocm.md)
+- Ergo: [TechCrunch](https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/), [Flavio Copes, Amazon Ergo explained](https://flaviocopes.com/amazon-ergo/) (architecture, licence terms, repository sizes)
