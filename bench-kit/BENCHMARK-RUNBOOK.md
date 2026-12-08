@@ -31,6 +31,7 @@ nano ~/bench/scripts/bench.env      # check the paths and settings match your ma
 | `provenance.sh` | Records OS, kernel, CPU, governor, RAM, PCIe links, ROCm, llama.cpp commit, model hash |
 | `gpu-logger.sh` | Logs busy %, power and temperature for every GPU to CSV (the "load profile") |
 | `run-llamabench.sh` | Runs a full matrix: provenance + logger + llama-bench, saved in one timestamped folder |
+| `power-cap-aba.sh` | Power-cap A-B-A: stock, each cap, stock again; tokens/s, GPU watts, tokens per joule and peak edge, junction and memory temperature per phase |
 
 **Your bench image** (already built): `bench-rocm72-patched:b8763`.
 To rebuild it, or build one for another llama.cpp version, without touching ODS:
